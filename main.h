@@ -30,7 +30,6 @@ struct Entity{
 };
 
 
-
 #define PIECE_SIZE 16
 #define WINDOW_WIDTH 1280
 #define WINDOW_HEIGHT 720

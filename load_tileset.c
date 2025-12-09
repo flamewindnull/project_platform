@@ -21,7 +21,7 @@ bool load_tileset(SDL_Renderer *renderer, SDL_Texture **image, char *filepath, S
     if(!*rects){
         printf("Error calloc rects\n");
         return false;
-    }
+    }   
 
     for(int selected_row=0; selected_row<rows; selected_row++){
         for(int selected_column=0; selected_column<columns; selected_column++){

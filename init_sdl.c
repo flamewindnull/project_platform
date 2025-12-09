@@ -11,7 +11,7 @@ bool game_init_sdl(struct Game *g){
         return false;
     }
 
-    g->window = SDL_CreateWindow("UI", WINDOW_WIDTH, WINDOW_HEIGHT, 0);
+    g->window = SDL_CreateWindow("FarFly v0.1", WINDOW_WIDTH, WINDOW_HEIGHT, 0);
     if(!g->window){
         SDL_Log("Error creating window: %s", SDL_GetError());
         return false;
@@ -21,6 +21,11 @@ bool game_init_sdl(struct Game *g){
 
     if(!g->renderer){
         SDL_Log("Error creating renderer: %s", SDL_GetError());
+        return false;
+    }
+
+    if(!SDL_SetRenderVSync(g->renderer, 1)){
+        SDL_Log("Error enabling vsync for renderer: %s", SDL_GetError());
         return false;
     }
 

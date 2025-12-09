@@ -3,6 +3,7 @@
 int main(void){
     bool exit_status = EXIT_FAILURE;
     struct Game *game = NULL;
+    srand(time(NULL));
 
     if(game_new(&game)){
         game_run(game);
