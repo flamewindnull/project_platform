@@ -166,11 +166,12 @@ float player_pos(struct Player *player){
 
 
 void player_draw(struct Player *player, float camera, struct Particle *particle){
-    SDL_FRect rect = {player->entity.x * player->scale + camera, player->entity.y * player->scale,
+    SDL_FRect rect = {player->entity.x * player->scale, player->entity.y * player->scale,
     PLAYER_WIDTH * player->scale, PLAYER_HEIGHT * player->scale};
     printf("Player's x position: %f\n", (rect.x));
     if(player->jumping){
-        process_particles(particle, &rect);
+        particle_process(particle, &rect);
     }
+    rect.x += camera;
     SDL_RenderTextureRotated(player->renderer, player->texture, &player->src_rects[player->entity.image_num], &rect, 0, NULL, player->entity.flip);
 }

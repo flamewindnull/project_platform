@@ -13,8 +13,8 @@ struct Particle{
 };
 
 #define MAX_PARTICLES 200
-bool init_particles(struct Particle **particle, SDL_Renderer *renderer);
-void process_particles(struct Particle *particle, SDL_FRect *entity_rect);
+bool particle_init(struct Particle **particle, SDL_Renderer *renderer);
+void particle_process(struct Particle *particle, SDL_FRect *entity_rect);
 void destroy_particles(struct Particle *particle);
-void draw_particles(struct Particle *particle, SDL_Renderer *renderer);
+void particle_draw(struct Particle *particle, SDL_Renderer *renderer, float camera);
 void update_particles(struct Particle *particle);

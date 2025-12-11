@@ -17,7 +17,7 @@ bool game_new(struct Game **game){
         return false;
     }
 
-    if(!init_particles(&g->particle, g->renderer)){
+    if(!particle_init(&g->particle, g->renderer)){
         SDL_Log("Error initializing particles: %s", SDL_GetError());
         return false;
     }
@@ -90,6 +90,7 @@ void game_camera(struct Game *g){
     } else {
         g->camera = 0;
     }
+    printf("camera: %f", g->camera);
 }
 
 
@@ -101,7 +102,7 @@ void game_update(struct Game *g){
 void game_draw(struct Game *g){
     SDL_RenderClear(g->renderer);
     level_draw(g->l, g->camera);
-    draw_particles(g->particle, g->renderer);
+    particle_draw(g->particle, g->renderer, g->camera);
     player_draw(g->p, g->camera, g->particle);
     SDL_RenderPresent(g->renderer);
 }

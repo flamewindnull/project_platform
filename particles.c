@@ -1,6 +1,6 @@
 #include "particles.h"
 
-bool init_particles(struct Particle **particle, SDL_Renderer *renderer){
+bool particle_init(struct Particle **particle, SDL_Renderer *renderer){
     *particle = calloc(MAX_PARTICLES, sizeof(struct Particle));
     if(!*particle){
         fprintf(stderr, "Error calloc particles.\n");
@@ -20,7 +20,7 @@ void spawn_particles(struct Particle *particle){
 }
 
 
-void process_particles(struct Particle *particle, SDL_FRect *entity_rect){
+void particle_process(struct Particle *particle, SDL_FRect *entity_rect){
     for(int x=0; x<MAX_PARTICLES;x++){
         if(!particle[x].active){
             particle[x].colour = (SDL_Color){rand() % 255 + 1, rand() % 255 + 1, rand() % 255 + 1, 255};
@@ -49,10 +49,10 @@ void update_particles(struct Particle *particle){
 }
 
 
-void draw_particles(struct Particle *particle, SDL_Renderer *renderer){
+void particle_draw(struct Particle *particle, SDL_Renderer *renderer, float camera){
     for(int x=0; x<MAX_PARTICLES; x++){
         if(particle[x].active){
-            SDL_FRect rect = {particle[x].x, particle[x].y, 2, 2};
+            SDL_FRect rect = {particle[x].x + camera, particle[x].y + camera, 2, 2};
             SDL_RenderTexture(renderer, particle[x].tex, NULL, &rect);
             destroy_particles(&particle[x]);
         }
